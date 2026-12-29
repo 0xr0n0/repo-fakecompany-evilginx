@@ -1,0 +1,22 @@
+# The "real" fakecompany.com intranet.
+#
+# Published ONLY on 127.0.0.2:443 — a second loopback IP — so it does not
+# collide with evilginx, which binds 127.0.0.1:443. /etc/hosts points
+# fakecompany.com at 127.0.0.2 and fakec0mpany.com at 127.0.0.1.
+services:
+  fakecompany:
+    build: .
+    container_name: fakecompany
+    ports:
+      - "127.0.0.2:443:443"
+    volumes:
+      # mkcert-generated TLS material, shared with evilginx's config dir.
+      # :z relabels the mount for SELinux (Fedora/RHEL).
+      - ../certs:/certs:ro,z
+    environment:
+      - FLAG=RDTM{2fa_byp4ss3d_w1th_c00k13_r3pl4y}
+      - DEMO_USER=alice
+      - DEMO_PASSWORD=password123
+      - TOTP_SECRET=MFRGGZDFMZTWQ2LKNNWG23TPOBYXE43U
+      - TOTP_ISSUER=FakeCompany
+    restart: unless-stopped
