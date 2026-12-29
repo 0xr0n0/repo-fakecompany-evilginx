@@ -48,9 +48,7 @@ ISSUER = os.environ.get("TOTP_ISSUER", "FakeCompany")
 SESSION_COOKIE_DOMAIN = os.environ.get("SESSION_COOKIE_DOMAIN", ".fakecompany.com")
 
 HOST = os.environ.get("HOST", "0.0.0.0")
-PORT = int(os.environ.get("PORT", "443"))
-TLS_CERT = os.environ.get("TLS_CERT", "/certs/fakecompany.com/fullchain.pem")
-TLS_KEY = os.environ.get("TLS_KEY", "/certs/fakecompany.com/privkey.pem")
+PORT = int(os.environ.get("PORT", "80"))
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "fakecompany-demo-secret-key-change-me")
@@ -135,5 +133,5 @@ if __name__ == "__main__":
     print(f"[*] user={USER}  password={PASSWORD}")
     print(f"[*] TOTP secret={TOTP_SECRET}")
     print(f"[*] otpauth URI={otpauth_uri()}")
-    print(f"[*] listening on https://{HOST}:{PORT}")
-    app.run(host=HOST, port=PORT, ssl_context=(TLS_CERT, TLS_KEY), debug=False)
+    print(f"[*] listening on http://{HOST}:{PORT}")
+    app.run(host=HOST, port=PORT, debug=False)

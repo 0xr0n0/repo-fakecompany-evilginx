@@ -9,10 +9,8 @@ COPY app.py .
 COPY templates/ templates/
 
 ENV HOST=0.0.0.0 \
-    PORT=443 \
-    TLS_CERT=/certs/fakecompany.com/fullchain.pem \
-    TLS_KEY=/certs/fakecompany.com/privkey.pem
+    PORT=80
 
-EXPOSE 443
+EXPOSE 80
 
 CMD ["python", "app.py"]
